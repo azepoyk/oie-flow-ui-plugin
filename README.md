@@ -13,7 +13,7 @@ web administrator that shows how messages move through channels.
 
 ## Install
 
-Prebuilt plugin archives (`flow-ui-<version>.zip`) are available on [GitHub Releases](https://github.com/azepoyk/oie-flow-ui-plugin/releases) and can be installed directly on an existing **OIE 4.7** server (with Web Support / Web Admin 1.3): download the zip, extract it into your OIE `extensions/` directory (or deploy it via OIE Administrator / `custom-extensions`), and restart OIE.
+Prebuilt plugin archives (`flow-ui-<version>.zip`) are available on [GitHub Releases](https://github.com/azepoyk/oie-flow-ui-plugin/releases) and can be installed directly on an existing **OIE 4.7** server (with Web Support / Web Admin 1.4): download the zip, extract it into your OIE `extensions/` directory (or deploy it via OIE Administrator / `custom-extensions`), and restart OIE.
 
 ## Try the demo
 
@@ -88,9 +88,9 @@ two screens and rebuilds them properly as a standalone plugin.
 ## Install
 
 Requirements: Open Integration Engine 4.7.0,
-[Web Support](https://github.com/gibson9583/oie-web-support-plugin) 1.3.0
-(Web Admin 1.3.0); optional
-[Role Based Access Control](https://github.com/diridium-com/role-based-access-control) 1.3.0.
+[Web Support](https://github.com/gibson9583/oie-web-support-plugin) 1.4.0
+(Web Admin 1.4.0); optional
+[Role Based Access Control](https://github.com/diridium-com/role-based-access-control) 1.4.0.
 
 Build the extension (Node 22 or later), install `dist/flow-ui-<version>.zip` in
 *Settings > Extensions* of OIE and restart it. The plugin has no Java code.
