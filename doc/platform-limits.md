@@ -13,8 +13,8 @@ It serves three purposes:
 | Component | Version | Source |
 |---|---|---|
 | Open Integration Engine | 4.7.0 | Official build from tag `v4.7.0` |
-| Web Support (Web Admin) | 1.3.0 (plugin API `4.10.0`) | [gibson9583/oie-web-support-plugin](https://github.com/gibson9583/oie-web-support-plugin) |
-| Role Based Access Control | 1.3.0 | [diridium-com/role-based-access-control](https://github.com/diridium-com/role-based-access-control) |
+| Web Support (Web Admin) | 1.4.0 (plugin API `4.11.0`) | [gibson9583/oie-web-support-plugin](https://github.com/gibson9583/oie-web-support-plugin) |
+| Role Based Access Control | 1.4.0 | [diridium-com/role-based-access-control](https://github.com/diridium-com/role-based-access-control) |
 
 ## Keeping the register
 
@@ -63,7 +63,7 @@ entry remains, with the version that fixes it.
 | [RB-04](#rb-04) | RBAC | Role import format undocumented | Minor | Worked around |
 | [RB-05](#rb-05) | RBAC | Authorization plugin failure: all plugins blocked | Minor | Open |
 | [RB-06](#rb-06) | RBAC | Restriction by channel list, not by group | Inconvenient | Open |
-| [RB-07](#rb-07) | RBAC | Another user's preferences readable and writable | Security | Reported |
+| [RB-07](#rb-07) | RBAC | Another user's preferences readable and writable | Security | Resolved (1.4.0) |
 | [OIE-01](#oie-01) | Engine | `waitForPrevious` always `false` in statuses | Inconvenient | Worked around |
 | [OIE-02](#oie-02) | Engine | Statuses limited to deployed connectors | Minor | Worked around |
 | [OIE-03](#oie-03) | Engine | *Queued* outside the statistics map | Minor | Worked around |
@@ -410,7 +410,7 @@ entry remains, with the version that fixes it.
 
 ### RB-07
 
-**Another user's preferences readable and writable.** · Security · Reported
+**Another user's preferences readable and writable.** · Security · Resolved (1.4.0)
 
 - **Finding.** With RBAC 1.3.0, a user with a restricted role (without `manageUsers`)
   can read and modify any account's preferences, including the administrator's: `GET`
@@ -430,6 +430,8 @@ entry remains, with the version that fixes it.
 - **Upstream request.** Map these operations to `manageUsers` in RBAC; give them a
   permission on the engine side. Reported:
   [diridium-com/role-based-access-control#55](https://github.com/diridium-com/role-based-access-control/issues/55).
+  Resolved in RBAC 1.4.0 (PR #60): reading or modifying another user's preferences now
+  requires `Manage Users`, while each user keeps access to their own.
 
 ## Open Integration Engine 4.7.0
 
