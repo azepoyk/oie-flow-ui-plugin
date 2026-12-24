@@ -55,7 +55,6 @@ function RowsHelp() {
       <StatusAndCardsLegend />
       <h3>{t("flows.help.clicks")}</h3>
       <p>{t("flows.help.clickCounter")}</p>
-      <p className="ofu-muted">{t("flows.help.noStatusFilter")}</p>
     </>
   );
 }
@@ -81,7 +80,6 @@ function LinksHelp() {
       <p>{t("flows.linksGraph.help.drag")}</p>
       <h3>{t("flows.linksGraph.help.clicks")}</h3>
       <p>{t("flows.linksGraph.help.clickBody")}</p>
-      <p className="ofu-muted">{t("flows.help.noStatusFilter")}</p>
     </>
   );
 }

@@ -32,9 +32,9 @@ dans le [plan](plan.md) ; les limites de la plateforme dans
   `extensions/Flow UI/properties` (inclus dans le *Backup Config* / *Restore Config*
   natif), avec *Refresh* / *Save* / *Restore Defaults* dans le bandeau gauche et
   garde de navigation ; surcharges personnelles conservées sous le bouton ⚙.
-- [ ] Filtre de statut dans Messages depuis un compteur, dès que Web Admin accepte
-  `?status=` et champ *Connector* à jour (WA-01) ; ouverture d'un onglet, d'une destination ou d'une étape précis
-  de l'éditeur (WA-02).
+- [x] Filtre de statut dans Messages depuis un compteur (`?status=`) et champ *Connector*
+  à jour (WA-01) ; ouverture d'un onglet, d'une destination, d'un script ou d'une étape
+  précis de l'éditeur sans hook DOM (WA-02) via `oie-web-support-enchanced-plugin` 1.4.1+.
 
 ## Qualité
 

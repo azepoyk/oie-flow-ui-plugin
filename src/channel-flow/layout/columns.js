@@ -11,7 +11,7 @@ const LANE = 20;
 
 /** @param {(block: any, orientation: string) => any} measureBlock measures a block (geometry.js) */
 export function columnsScene(model, measureBlock) {
-  const { margin, emitterWidth, emitterHeight, gapX, gapY, noteWidth, noteHeight } = SIZE;
+  const { margin, emitterWidth, gapX, gapY, noteWidth, noteHeight } = SIZE;
   const left = margin + LEFT_ROOM;
   const source = measureBlock(model.source, "column");
   const end = measureBlock(model.end, "column");

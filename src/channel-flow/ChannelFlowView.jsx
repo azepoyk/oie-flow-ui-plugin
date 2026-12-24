@@ -15,10 +15,16 @@ import { ChannelPicker } from "./ChannelPicker.jsx";
 function SavedChannel({ channelId }) {
   const [state, setState] = useState({ channel: null, error: "" });
   useEffect(() => {
+    let cancelled = false;
     setState({ channel: null, error: "" });
     channelConfiguration(channelId)
-      .then(channel => setState({ channel, error: channel ? "" : t("channelFlow.notFound") }))
-      .catch(failure => setState({ channel: null, error: failure?.message || String(failure) }));
+      .then(channel => {
+        if (!cancelled) setState({ channel, error: channel ? "" : t("channelFlow.notFound") });
+      })
+      .catch(failure => {
+        if (!cancelled) setState({ channel: null, error: failure?.message || String(failure) });
+      });
+    return () => { cancelled = true; };
   }, [channelId]);
 
   if (state.error) return <EmptyState title={t("channelFlow.loadFailed")}>{state.error}</EmptyState>;

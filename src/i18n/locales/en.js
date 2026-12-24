@@ -183,6 +183,7 @@ export default {
     },
     counter: {
       open: "{status}: {count}. Opens the messages of {where}.",
+      openStatus: "{status}: {count}. Opens {status} messages of {where}.",
       value: "{status}: {count}"
     },
     card: {
@@ -192,7 +193,6 @@ export default {
     },
     channel: {
       openMessages: "Open the messages of {name}",
-      flow: "Flow",
       flowTitle: "Show the flow of this channel"
     },
     chain: {
@@ -208,8 +208,6 @@ export default {
       then: "The next destination waits for the previous one (same chain).",
       parallel: "Chains receive the message in parallel.",
       links: "With Links: the channel a Channel Writer sends to (→), or the channels that call this one (←). A click shows that channel.",
-      linksMap: "Links map",
-      linksMapBody: "Draws the cross-group graph of Channel Writer → Channel Reader links. Click a card to highlight its upstream and downstream chain; hover or click arrows and cards to inspect statuses and messages.",
       details: "With Details: the connector's type and address.",
       counters: "Counters",
       status: {
@@ -223,8 +221,7 @@ export default {
       cardQueued: "This connector has queued messages.",
       cardStopped: "This connector is stopped or paused.",
       clicks: "Clicks",
-      clickCounter: "A card or a counter opens Messages on that connector. The channel name opens Messages for the whole channel.",
-      noStatusFilter: "Messages opens filtered on the connector (see \"Current Search\": the Connector field still says Any). It cannot be opened on one status yet: choose it in its Status filter."
+      clickCounter: "A connector title opens Messages on that connector; a status counter (Sent, Filtered, Queued, Errored) also pre-fills that status filter. The channel name or Received opens Messages without a status filter."
     },
     linksGraph: {
       linkedOnly: "Linked only",
@@ -253,7 +250,7 @@ export default {
         wheel: "Wheel pans vertically; Shift + wheel pans horizontally; ⌘/Ctrl + wheel or pinch zooms.",
         drag: "Drag the background or use arrow keys to move. Minimap or + − 0 1 zoom and fit.",
         clicks: "Clicks",
-        clickBody: "The channel name or a counter opens Messages for the channel; an arrow label opens Messages on that calling destination. Click a card or Focus to highlight its chain."
+        clickBody: "The channel name opens Messages for the channel; a status counter (Filtered, Queued, Errored) also pre-fills that status filter; an arrow label opens Messages on that calling destination. Click a card or Focus to highlight its chain."
       }
     }
   },
@@ -375,13 +372,6 @@ export default {
     added: "Added {type} to {what} · {where}. Save the channel to keep it.",
     addFailed: "The step could not be added: {error}",
     noStepTypes: "No step types available",
-    openTab: {
-      source: "Open the Source tab to edit the source connector.",
-      destination: "Open the Destinations tab, destination {id}, to edit this connector.",
-      script: "Open the Scripts tab, {script}, to edit this script.",
-      attachments: "Open the Summary tab to edit the attachments.",
-      step: "Select step {index} ({name}) in the list to edit it."
-    },
     help: {
       reading: "Reading the diagram",
       blocks: "A message enters on the left (or at the top), goes through the source, then through each chain of destinations. Chains receive it in parallel.",

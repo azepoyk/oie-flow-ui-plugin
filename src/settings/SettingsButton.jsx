@@ -159,7 +159,6 @@ export function SettingsButton({ screen }) {
 export function SettingsPanel({ setTasks, setSave, markDirty, markClean } = {}) {
   const locale = useLocale();
   const preference = localePreference();
-  const [userSettings, updateUser] = useSettings();
   const [phase, setPhase] = useState("loading");
   const [errorMessage, setErrorMessage] = useState("");
   const [busy, setBusy] = useState(false);

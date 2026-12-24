@@ -180,6 +180,7 @@ export default {
     },
     counter: {
       open: "{status} : {count}. Ouvre les messages de {where}.",
+      openStatus: "{status} : {count}. Ouvre les messages ({status}) de {where}.",
       value: "{status} : {count}"
     },
     card: {
@@ -189,7 +190,6 @@ export default {
     },
     channel: {
       openMessages: "Ouvrir les messages de {name}",
-      flow: "Flux",
       flowTitle: "Afficher le diagramme de ce canal"
     },
     chain: {
@@ -205,8 +205,6 @@ export default {
       then: "La destination suivante attend la fin de la précédente (même chaîne).",
       parallel: "Les chaînes reçoivent le message en parallèle.",
       links: "Avec Liens : le canal vers lequel envoie un Channel Writer (→), ou ceux qui appellent ce canal (←). Un clic met ce canal en évidence.",
-      linksMap: "Carte des liens",
-      linksMapBody: "Dessine le graphe des liens Channel Writer → Channel Reader entre groupes. Cliquez sur une carte pour mettre en évidence ses appels amont et aval.",
       details: "Avec Détails : le type et l’adresse du connecteur.",
       counters: "Compteurs",
       status: {
@@ -220,8 +218,7 @@ export default {
       cardQueued: "Ce connecteur a des messages en file d’attente.",
       cardStopped: "Ce connecteur est arrêté ou en pause.",
       clicks: "Clics",
-      clickCounter: "Une carte ou un compteur ouvre Messages filtré sur ce connecteur. Le nom du canal ouvre Messages pour tout le canal.",
-      noStatusFilter: "Messages s’ouvre filtré sur le connecteur (voir « Current Search » : le champ Connector affiche encore Any). Le filtre par statut ne peut pas encore être pré-rempli : choisissez-le dans son menu Status."
+      clickCounter: "Le titre d’un connecteur ouvre Messages filtré sur ce connecteur ; un compteur de statut (Envoyés, Filtrés, En file, Erreurs) pré-remplit aussi ce statut. Le nom du canal ou Reçus ouvre Messages sans filtre de statut."
     },
     linksGraph: {
       linkedOnly: "Liés uniquement",
@@ -250,7 +247,7 @@ export default {
         wheel: "La molette déplace ; Maj + molette décale latéralement ; ⌘/Ctrl + molette ou pincement zoome.",
         drag: "Glisser le fond ou utiliser les flèches pour se déplacer. Mini-carte ou + − 0 1 pour zoomer et centrer.",
         clicks: "Clics",
-        clickBody: "Le nom du canal ou un compteur ouvre Messages sur tout le canal ; une étiquette de lien ouvre Messages sur cette destination. Cliquer sur une carte ou Focus met sa chaîne en évidence."
+        clickBody: "Le nom du canal ouvre Messages sur tout le canal ; un compteur de statut (Filtrés, En file, Erreurs) pré-remplit aussi ce statut ; une étiquette de lien ouvre Messages sur cette destination. Cliquer sur une carte ou Focus met sa chaîne en évidence."
       }
     }
   },
@@ -372,13 +369,6 @@ export default {
     added: "{type} ajouté à {what} · {where}. Enregistrez le canal pour le conserver.",
     addFailed: "Impossible d’ajouter l’étape : {error}",
     noStepTypes: "Aucun type d’étape disponible",
-    openTab: {
-      source: "Ouvrez l’onglet Source pour modifier le connecteur source.",
-      destination: "Ouvrez l’onglet Destinations, destination {id}, pour modifier ce connecteur.",
-      script: "Ouvrez l’onglet Scripts, {script}, pour modifier ce script.",
-      attachments: "Ouvrez l’onglet Summary pour modifier les pièces jointes.",
-      step: "Sélectionnez l’étape {index} ({name}) dans la liste pour la modifier."
-    },
     help: {
       reading: "Lire le diagramme",
       blocks: "Un message entre à gauche (ou en haut), traverse la source puis chaque chaîne de destinations. Les chaînes le reçoivent en parallèle.",

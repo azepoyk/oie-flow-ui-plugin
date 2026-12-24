@@ -6,5 +6,5 @@
   <author>azepoyk</author>
   <pluginVersion>${version}</pluginVersion>
   <mirthVersion>4.7.0</mirthVersion>
-  <description>Flows Monitoring and Channel Flow views for the OIE web administrator. Requires Web Support.</description>
+  <description>Flows Monitoring and Channel Flow views for the OIE web administrator. Requires Web Support Enhanced (1.4.1+).</description>
 </pluginMetaData>

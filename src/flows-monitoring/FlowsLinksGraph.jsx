@@ -18,8 +18,6 @@ import { FlowsToolbar } from "./FlowsToolbar.jsx";
 import { buildLinksGraph, connectedSubgraph } from "./links-graph.js";
 import { layoutLinksGraph } from "./links-layout.js";
 
-const STATE_TONE = { STARTED: "ok", PAUSED: "warn", STOPPED: "error" };
-
 function LinkNode({ node, selected, focused, dimmed, showDetails, onToggleFocus, actions }) {
   const tone = !node.hidden && (node.stats.ERROR > 0 ? "ofu-card--error" : node.stats.QUEUED > 0 ? "ofu-card--queued" : "");
   const stopped = !node.hidden && node.state && node.state !== "STARTED";
@@ -42,6 +40,13 @@ function LinkNode({ node, selected, focused, dimmed, showDetails, onToggleFocus,
         dimmed && "ofu-links-node--dimmed"
       )}
       style={{ left: node.box.x, top: node.box.y, width: node.box.width, height: node.box.height }}
+      tabIndex={0}
+      onKeyDown={event => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          onToggleFocus(node.id);
+        }
+      }}
       onClick={event => { event.stopPropagation(); onToggleFocus(node.id); }}>
       <div className="ofu-links-node__head">
         {!node.hidden && actions.canOpenMessages

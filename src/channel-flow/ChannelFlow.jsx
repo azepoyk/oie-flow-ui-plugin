@@ -2,7 +2,7 @@
 // The diagram of one channel with its toolbar: views (Auto, Line, Columns, Bands),
 // zoom, help and settings. Used by the Design view (saved channel) and by the
 // channel editor's Flow tab (the draft being edited, where "+" adds a step).
-import { useState } from "../host/react.js";
+import { useMemo, useState } from "../host/react.js";
 import { can, canEditSection } from "../host/permissions.js";
 import { addableTypes, addElement, elementLabel, openTarget } from "../host/editor.js";
 import { openStepEditor } from "../host/routes.js";
@@ -33,11 +33,13 @@ export function ChannelFlow({ channel, mode, onChange }) {
   const [choice, setChoice] = useState(() => readSession(layoutKey, { value: null }).value);
   const [popover, setPopover] = useState(null);
 
-  // Built at every render: in the editor, the draft changes in place.
-  const model = flowModel(channel, elementLabel);
+  // In draft mode the channel object mutates in place; in saved mode memoize across UI state (e.g. popovers).
+  const savedModel = useMemo(() => mode === "saved" ? flowModel(channel, elementLabel) : null, [channel, mode]);
+  const model = savedModel ?? flowModel(channel, elementLabel);
   const selected = choice ?? settings.defaultLayout;
   const layout = selected === "auto" ? pickLayout(model) : selected;
-  const scene = layoutScene(layout, model, { visibleSteps: settings.visibleSteps });
+  const savedScene = useMemo(() => savedModel ? layoutScene(layout, savedModel, { visibleSteps: settings.visibleSteps }) : null, [layout, savedModel, settings.visibleSteps]);
+  const scene = savedScene ?? layoutScene(layout, model, { visibleSteps: settings.visibleSteps });
   const viewport = useViewport({ scene, sessionKey: `channel-flow.view.${channel.id}.${layout}` });
 
   const choose = value => {

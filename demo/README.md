@@ -14,8 +14,8 @@ docker compose up -d --build
 docker compose logs -f oie-init
 ```
 
-Le premier lancement compile le moteur OIE 4.7.0 depuis ses sources (plusieurs
-minutes).
+Le premier lancement télécharge l'archive binaire OIE 4.7.0 ainsi que les plugins
+(vérifiés par SHA-256) et construit Flow UI.
 
 Administration : <https://localhost:8444/oie-webadmin/> (certificat autosigné).
 

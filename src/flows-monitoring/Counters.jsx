@@ -16,7 +16,7 @@ export function ConnectorCounters({ stats, keys, where, onOpen }) {
       {keys.map(key => {
         const count = stats[key];
         const title = onOpen
-          ? t("flows.counter.open", { where, status: t(`status.${key}`), count })
+          ? t(key === "RECEIVED" ? "flows.counter.open" : "flows.counter.openStatus", { where, status: t(`status.${key}`), count })
           : t("flows.counter.value", { status: t(`status.${key}`), count });
         const content = (
           <>

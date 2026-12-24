@@ -7,7 +7,7 @@ import { channelStatus, controlChannel } from "../host/api.js";
 import { confirm, toast } from "../host/platform.js";
 import { COMMAND_PERMISSION, CONFIRMED, EXPECTED_STATE } from "./controls.js";
 import { asList } from "../shared/model/xstream.js";
-import { channelEditorPath, channelFlowPath, messagesPath, navigate } from "../host/routes.js";
+import { channelFlowPath, messagesPath, navigate } from "../host/routes.js";
 import { readSession, subscribeSessionReset, writeSession } from "../host/session.js";
 import { t } from "../i18n/index.js";
 import { addStats, emptyStats } from "../shared/model/stats.js";
@@ -54,7 +54,8 @@ export function FlowsMonitoringView() {
     })
     : [], [statuses, groups, groupsReadable, waits, links, details, disabled, tags, view.filter, view.lifetime, view.details, view.stoppedOnly, locale]);
   const names = useMemo(() => new Map((statuses ?? []).map(status => [String(status.channelId), status.name])), [statuses]);
-  const open = openGroups(grouped, view.toggled, settings.expandedGroups, view.filter.trim() !== "" || view.stoppedOnly);
+  const filtering = view.filter.trim() !== "" || view.stoppedOnly;
+  const open = openGroups(grouped, view.toggled, settings.expandedGroups, filtering);
   const totals = grouped.reduce((sum, group) => addStats(sum, group.stats), emptyStats());
 
   // Back on the page: scroll to where the user was, once the rows are there.
@@ -67,9 +68,14 @@ export function FlowsMonitoringView() {
   // A link was followed: show the target row, highlighted for a moment.
   useEffect(() => {
     if (!highlighted) return undefined;
-    document.getElementById(`ofu-lane-${highlighted}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(`ofu-lane-${highlighted}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
     const timer = setTimeout(() => setHighlighted(null), 2500);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
   }, [highlighted]);
 
   /** Reads the target's state a few times until it is the expected one. */
@@ -118,10 +124,8 @@ export function FlowsMonitoringView() {
   const actions = {
     canOpenMessages: can("viewMessages"),
     canViewFlow: can("viewChannels"),
-    canEdit: can("editChannel"),
     openMessages: (channelId, metaDataId, status) => navigate(messagesPath(channelId, metaDataId, status)),
     openFlow: channelId => navigate(channelFlowPath(channelId)),
-    openEditor: channelId => navigate(channelEditorPath(channelId)),
     showLinks: view.links,
     showDetails: view.details,
     canControl: command => can(COMMAND_PERMISSION[command]),
@@ -136,8 +140,9 @@ export function FlowsMonitoringView() {
       const patch = { mode: "rows" };
       if (group) {
         if (!open.has(group.id)) patch.toggled = { ...view.toggled, [group.id]: true };
-      } else if (view.filter) {
-        patch.filter = "";
+      } else {
+        if (view.filter) patch.filter = "";
+        if (view.stoppedOnly) patch.stoppedOnly = false;
       }
       update(patch);
       setHighlighted(id);
@@ -181,10 +186,13 @@ export function FlowsMonitoringView() {
     </>
   );
 
+  const allOpen = grouped.length > 0 && grouped.every(group => open.has(group.id));
+  const allClosed = grouped.length > 0 && grouped.every(group => !open.has(group.id));
+
   const foldControls = (
     <>
-      <Button icon="expand" label={t("flows.expandAll")} onClick={() => setAll(true)} />
-      <Button icon="collapse" label={t("flows.collapseAll")} onClick={() => setAll(false)} />
+      <Button icon="expand" label={t("flows.expandAll")} disabled={!grouped.length || filtering || allOpen} onClick={() => setAll(true)} />
+      <Button icon="collapse" label={t("flows.collapseAll")} disabled={!grouped.length || filtering || allClosed} onClick={() => setAll(false)} />
     </>
   );
 

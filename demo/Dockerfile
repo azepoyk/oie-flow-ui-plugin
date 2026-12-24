@@ -7,10 +7,20 @@ ARG NODE_IMAGE=node:22.12.0-alpine
 ARG OIE_VERSION=4.7.0
 ARG OIE_TGZ_URL=https://github.com/OpenIntegrationEngine/engine/releases/download/v${OIE_VERSION}/oie_unix_4_7_0.tar.gz
 ARG OIE_TGZ_SHA256=ab08558873dc6be1e474afaacc46efe94d29c945cd3381c10d0ae548ecb429de
+ARG WEBSUPPORT_VERSION=1.4.1
+ARG WEBSUPPORT_ZIP_URL=https://github.com/azepoyk/oie-web-support-enchanced-plugin/releases/download/v${WEBSUPPORT_VERSION}/websupport-${WEBSUPPORT_VERSION}.zip
+ARG WEBSUPPORT_ZIP_SHA256=f4ed658c474b0a3682bc83e3739031b9673905c4c1215e7ef116f111350601ea
+ARG RBAC_VERSION=1.4.0
+ARG RBAC_ZIP_URL=https://github.com/diridium-com/role-based-access-control/releases/download/v${RBAC_VERSION}/rbac-${RBAC_VERSION}.zip
+ARG RBAC_ZIP_SHA256=bb9c7f3a5878c103ed5632d8052abad25df4da8056002bdda907eac8f1ca7bff
 
 FROM curlimages/curl:8.21.0 AS downloads
 ARG OIE_TGZ_URL
 ARG OIE_TGZ_SHA256
+ARG WEBSUPPORT_ZIP_URL
+ARG WEBSUPPORT_ZIP_SHA256
+ARG RBAC_ZIP_URL
+ARG RBAC_ZIP_SHA256
 
 # Official OIE 4.7.0 release archive, verified by SHA-256.
 RUN curl --fail --silent --show-error --location --max-time 300 \
@@ -18,18 +28,18 @@ RUN curl --fail --silent --show-error --location --max-time 300 \
       --output /tmp/oie.tar.gz \
     && echo "${OIE_TGZ_SHA256}  /tmp/oie.tar.gz" | sha256sum -c -
 
-# Official archives, checked against their SHA-256.
-# Web Support Enhanced 1.4.1 (azepoyk), bundling oie-web-client-enchanced.
+# Plugin archives, verified by SHA-256.
+# Web Support Enhanced (azepoyk), bundling oie-web-client-enchanced.
 RUN curl --fail --silent --show-error --location --max-time 300 \
-      https://github.com/azepoyk/oie-web-support-enchanced-plugin/releases/download/v1.4.1/websupport-1.4.1.zip \
+      "${WEBSUPPORT_ZIP_URL}" \
       --output /tmp/websupport.zip \
-    && echo 'f4ed658c474b0a3682bc83e3739031b9673905c4c1215e7ef116f111350601ea  /tmp/websupport.zip' | sha256sum -c -
+    && echo "${WEBSUPPORT_ZIP_SHA256}  /tmp/websupport.zip" | sha256sum -c -
 
-# Role Based Access Control 1.4.0 (diridium-com), for OIE 4.7.0.
+# Role Based Access Control (diridium-com), for OIE 4.7.0.
 RUN curl --fail --silent --show-error --location --max-time 300 \
-      https://github.com/diridium-com/role-based-access-control/releases/download/v1.4.0/rbac-1.4.0.zip \
+      "${RBAC_ZIP_URL}" \
       --output /tmp/rbac.zip \
-    && echo 'bb9c7f3a5878c103ed5632d8052abad25df4da8056002bdda907eac8f1ca7bff  /tmp/rbac.zip' | sha256sum -c -
+    && echo "${RBAC_ZIP_SHA256}  /tmp/rbac.zip" | sha256sum -c -
 
 FROM ${BUSYBOX_IMAGE} AS oie-dist
 COPY --from=downloads /tmp/oie.tar.gz /tmp/oie.tar.gz

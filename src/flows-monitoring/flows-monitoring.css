@@ -913,49 +913,6 @@ button.ofu-counter:hover {
   color: var(--ofu-channel);
 }
 
-.ofu-links-node__tagcount {
-  align-self: flex-start;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border: 1px solid var(--ofu-line);
-  border-radius: 10px;
-  background: var(--ofu-surface);
-  color: var(--ofu-dim);
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-}
-
-.ofu-links-node__tagcount:hover {
-  border-color: var(--ofu-accent);
-  color: var(--ofu-accent);
-}
-
-.ofu-links-node__swatches {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.ofu-links-node__swatch {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ofu-dim);
-}
-
-.ofu-links-node__links {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-}
-
 .ofu-links-node__details {
   display: flex;
   flex-direction: column;

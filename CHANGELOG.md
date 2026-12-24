@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- **Web Admin Enhanced integration**: dropped `src/host/editor-dom.js` (`MutationObserver`
+  / DOM hooks) in favor of native URL query parameters (`?tab=`, `?script=`,
+  `?metaDataId=`, `?step=`) in both saved and draft modes via
+  `azepoyk/oie-web-support-enchanced-plugin` 1.4.1+.
+- **Flows Monitoring**: clicking a status counter (`Sent`, `Filtered`, `Queued`,
+  `Errored`) on a channel card, connector card, or Links map node now passes
+  `status=` to Messages; right-aligned expand/collapse buttons in the toolbar;
+  updated tooltips and help texts.
+- **Demo**: switched to `websupport-1.4.1.zip` (`oie-web-support-enchanced-plugin`)
+  and removed unused `communitystore` and `datatype-fhir` plugins.
+- **Reliability & cleanup**: hardened `useStatuses`, `SavedChannel`, `ChannelPicker`,
+  and `focusLane`; removed dead i18n keys, unused CSS selectors, and unused variables;
+  updated E2E and unit tests.
+
 ## 0.9.0 (2026-11-16)
 
 - **Flows Monitoring — Links map**: added the cross-channel *Links map* view

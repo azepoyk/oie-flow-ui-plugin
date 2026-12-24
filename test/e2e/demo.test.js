@@ -18,6 +18,10 @@ const BILL_CLAIMS = "8a212f36-06f2-483c-b48d-678a0fa682f4";
 const url = path => new URL(path.replace(/^\//, ""), DEMO_URL).href;
 const shot = (page, name) => page.screenshot({ path: `${OUTPUT}${name}.png` });
 const pluginErrors = errors => errors.filter(error => !/401|404|Failed to load resource/.test(error));
+const openAllGroups = async page => {
+  const button = page.getByRole("button", { name: "Open all groups" });
+  if (await button.isEnabled()) await button.click();
+};
 
 let browser;
 before(async () => {
@@ -46,22 +50,30 @@ describe("as admin", () => {
     await shot(page, "e2e-flows");
   });
 
-  test("a counter opens Messages on its connector", async () => {
+  test("a counter opens Messages on its connector and status", async () => {
     const { page } = session;
-    await page.getByRole("button", { name: "Open all groups" }).click();
+    await openAllGroups(page);
     await page.locator(`#ofu-lane-${LAB_RESULTS}`).locator(".ofu-card--destination").first()
       .locator(".ofu-counter").first().click();
     await page.waitForURL(/\/messages\//);
-    assert.match(page.url(), new RegExp(`/messages/${LAB_RESULTS}\\?metaDataId=1`));
-    // Messages applies the connector as an advanced filter (WA-01).
+    assert.match(page.url(), new RegExp(`/messages/${LAB_RESULTS}\\?metaDataId=1&status=SENT$`));
+    await page.getByText(/Statuses: SENT/).waitFor();
     await page.getByText(/Connectors: Validate results/).waitFor();
+
+    // Channel-card status counter passes ?status= without metaDataId.
+    await openNav(page, "flow-ui-flows");
+    await page.locator(".ofu-group").first().waitFor();
+    await page.locator(`#ofu-lane-${BILL_CLAIMS} .ofu-channel .ofu-counter.ofu-status-QUEUED`).click();
+    await page.waitForURL(/\/messages\//);
+    assert.match(page.url(), new RegExp(`/messages/${BILL_CLAIMS}\\?status=QUEUED$`));
+    await page.getByText(/Statuses: QUEUED/).waitFor();
   });
 
   test("Links show which channel calls which", async () => {
     const { page } = session;
     await openNav(page, "flow-ui-flows");
     await page.locator(".ofu-group").first().waitFor();
-    await page.getByRole("button", { name: "Open all groups" }).click();
+    await openAllGroups(page);
     await page.getByRole("button", { name: "Called by LAB · Results from LIS (ORU)" }).click();
     await page.locator(`#ofu-lane-${LAB_RESULTS}.ofu-lane--highlighted`).waitFor();
   });
@@ -197,33 +209,35 @@ describe("as admin", () => {
     await page.waitForURL(/\/transformer\/0$/);
   });
 
-  test("a click reaches the step, the script or the destination in the editor (WA-02)", async () => {
+  test("a click reaches the step, the script or the destination in the editor", async () => {
     const { page } = session;
     const selectedTab = () => page.locator('[role="tablist"][aria-label="Channel sections"] [role="tab"][aria-selected="true"]').innerText();
     const openFlow = async () => {
       await page.goto(url(`channel-flow/${LAB_RESULTS}`));
       await page.locator(".ofu-block").first().waitFor();
     };
-    // Second step of the source transformer: the editor selects the first one by itself.
+    // Second step of the source transformer: deep-linked via ?step=1.
     await openFlow();
     await page.locator(".ofu-chip[title='Order number']").click();
-    await page.waitForURL(/\/transformer\/0$/);
+    await page.waitForURL(/\/transformer\/0\?step=1$/);
     await page.locator('tr[data-path="1"].selected').waitFor();
     for (const [name, key] of [["Postprocessor", "postprocessingScript"], ["Deploy", "deployScript"], ["Undeploy", "undeployScript"]]) {
       await openFlow();
       await page.getByRole("button", { name: new RegExp(`^Open ${name} ·`) }).click();
-      await page.waitForURL(/\/edit$/);
+      await page.waitForURL(new RegExp(`/edit\\?script=${key}$`));
       await page.waitForFunction(value => document.querySelector('[role="tabpanel"] select')?.value === value, key);
       assert.equal(await selectedTab(), "Scripts");
     }
     await openFlow();
     await page.getByRole("button", { name: /^Open Connector · Destination 3 ·/ }).click();
+    await page.waitForURL(/\/edit\?metaDataId=3$/);
     await page.locator(".dest-grid tbody tr.selected td.num", { hasText: "3" }).waitFor();
     assert.equal(await selectedTab(), "Destinations");
-    // From the editor's own Flow tab, only the tab changes.
+    // From the editor's own Flow tab, intra-editor navigation switches tabs via query params.
     await page.getByRole("tab", { name: "Flow" }).click();
     await page.locator(".ofu-block").first().waitFor();
     await page.getByRole("button", { name: /^Open Postprocessor ·/ }).click();
+    await page.waitForURL(/\/edit\?script=postprocessingScript$/);
     await page.waitForFunction(() => document.querySelector('[role="tabpanel"] select')?.value === "postprocessingScript");
     assert.equal(await selectedTab(), "Scripts");
     await shot(page, "e2e-open-postprocessor");
@@ -350,9 +364,9 @@ describe("with RBAC roles", () => {
       const { page } = session;
       await openNav(page, "flow-ui-flows");
       await page.locator(".ofu-group").first().waitFor();
-      await page.getByRole("button", { name: "Open all groups" }).click();
+      await openAllGroups(page);
       const row = page.locator(`#ofu-lane-${OPS_HEARTBEAT}`);
-      const state = () => row.locator(".ofu-channel__row .ofu-muted").innerText();
+      const state = () => row.locator(".ofu-channel .ofu-pip").getAttribute("aria-label");
       await row.getByRole("button", { name: /^Pause OPS · Heartbeat/ }).click();
       await row.getByRole("button", { name: "Resume OPS · Heartbeat", exact: true }).waitFor();
       assert.equal(await state(), "paused");
@@ -375,7 +389,7 @@ describe("with RBAC roles", () => {
       const { page } = session;
       await openNav(page, "flow-ui-flows");
       await page.locator(".ofu-group").first().waitFor();
-      await page.getByRole("button", { name: "Open all groups" }).click();
+      await openAllGroups(page);
       const claims = page.locator(`#ofu-lane-${BILL_CLAIMS}`);
       // A destination with a queue
       await claims.getByRole("button", { name: "Stop BILL · Claims to insurer · Insurer gateway", exact: true }).click();

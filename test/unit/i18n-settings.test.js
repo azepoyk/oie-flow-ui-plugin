@@ -140,13 +140,28 @@ async function sources(dir) {
 test("every text key used in the code exists in the English catalog", async () => {
   const lookup = key => key.split(".").reduce((value, part) => value?.[part], catalogs().en);
   const missing = [];
-  for (const file of await sources(new URL("../../src", import.meta.url).pathname)) {
+  const srcFiles = await sources(new URL("../../src", import.meta.url).pathname);
+  const allCode = [];
+  for (const file of srcFiles) {
     const code = await readFile(file, "utf8");
+    allCode.push(code);
     for (const [, key] of code.matchAll(/\bt\(\s*"([\w.]+)"/g)) {
       if (lookup(key) === undefined) missing.push(`${key} (${file.split("/src/")[1]})`);
     }
   }
   assert.deepEqual(missing, []);
+
+  // Guard against dead translation keys left behind after refactors.
+  const combined = allCode.join("\n");
+  const unused = leafKeys(catalogs().en).filter(key => {
+    if (combined.includes(`"${key}"`) || combined.includes(`'${key}'`)) return false;
+    const parts = key.split(".");
+    const prefix1 = `${parts.slice(0, -1).join(".")}.\${`;
+    const prefix2 = parts.length > 2 ? `${parts.slice(0, -2).join(".")}.\${` : null;
+    if (combined.includes(prefix1) || (prefix2 && combined.includes(prefix2))) return false;
+    return true;
+  });
+  assert.deepEqual(unused, [], `Unused i18n keys: ${unused.join(", ")}`);
 });
 
 test("settings keep known values only", () => {

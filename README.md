@@ -86,7 +86,7 @@ still in the spirit of Windows XP and Java Swing.
 That first version worked but was not built to last. This project extracts the
 two screens and rebuilds them properly as a standalone plugin.
 
-## Install
+## Build from source
 
 Requirements: Open Integration Engine 4.7.0,
 [Web Support Enhanced](https://github.com/azepoyk/oie-web-support-enchanced-plugin) 1.4.1+

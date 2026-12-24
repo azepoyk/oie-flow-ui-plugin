@@ -44,6 +44,10 @@ export function navigate(path) {
  * Opens the filter, transformer or response editor. From the channel editor's
  * Flow tab, the draft is handed over first so unsaved changes are kept: the
  * editor reads it from the "editingChannel" store key (WA-09).
+ * @param {any} channel
+ * @param {string} section
+ * @param {number | string} metaDataId
+ * @param {{ draft?: boolean, step?: number | string }} [options]
  */
 export function openStepEditor(channel, section, metaDataId, { draft = false, step } = {}) {
   if (draft) platform().store.setState("editingChannel", channel);

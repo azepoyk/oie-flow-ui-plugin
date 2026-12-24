@@ -35,14 +35,21 @@ export function ChannelPicker() {
   useEffect(() => writeSession(SESSION_KEY, view), [view]);
 
   useEffect(() => {
+    let cancelled = false;
     Promise.all([channelNames(), channelGroups(), channelTags()])
-      .then(([names, groups, tags]) => setData({
-        names,
-        groups: asList(groups ?? [], "channelGroup"),
-        groupsReadable: groups !== null,
-        tags
-      }))
-      .catch(failure => setError(failure?.message || String(failure)));
+      .then(([names, groups, tags]) => {
+        if (cancelled) return;
+        setData({
+          names,
+          groups: asList(groups ?? [], "channelGroup"),
+          groupsReadable: groups !== null,
+          tags
+        });
+      })
+      .catch(failure => {
+        if (!cancelled) setError(failure?.message || String(failure));
+      });
+    return () => { cancelled = true; };
   }, []);
 
   const availableTags = useMemo(() => data ? availablePickerTags(data.names, data.tags) : [], [data]);
@@ -57,6 +64,8 @@ export function ChannelPicker() {
   const toggle = groupId => update({ toggled: { ...view.toggled, [groupId]: !isOpen(groupId) } });
   const setAll = value => groups.length && update({ toggled: Object.fromEntries(groups.map(group => [group.id, value])) });
   const clearFilters = () => update({ filter: "", tagId: "" });
+  const allOpen = groups.length > 0 && groups.every(group => isOpen(group.id));
+  const allClosed = groups.length > 0 && groups.every(group => !isOpen(group.id));
 
   const totalCount = data ? data.names.size : 0;
   const shownCount = groups.reduce((sum, group) => sum + group.channels.length, 0);
@@ -92,8 +101,8 @@ export function ChannelPicker() {
                 : t("channelFlow.picker.count", { count: totalCount })}
             </span>
           )}
-          <Button icon="expand" label={t("flows.expandAll")} onClick={() => setAll(true)} />
-          <Button icon="collapse" label={t("flows.collapseAll")} onClick={() => setAll(false)} />
+          <Button icon="expand" label={t("flows.expandAll")} disabled={!groups.length || filtering || allOpen} onClick={() => setAll(true)} />
+          <Button icon="collapse" label={t("flows.collapseAll")} disabled={!groups.length || filtering || allClosed} onClick={() => setAll(false)} />
         </span>
       </div>
       {error && <EmptyState title={t("channelFlow.picker.failed")}>{error}</EmptyState>}

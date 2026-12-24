@@ -43,9 +43,9 @@ export function FlowsToolbar({
           {t("flows.lifetime")}
         </label>
         <span className="ofu-toolbar__end">
-          <span className="ofu-muted" role="status">
-            {error ? t("flows.refreshFailed", { error }) : updated ? t("flows.updated", { time: formatTime(updated) }) : t("common.loading")}
-          </span>
+          {error
+            ? <span className="ofu-error" role="alert">{t("flows.refreshFailed", { error })}</span>
+            : <span className="ofu-muted" role="status">{updated ? t("flows.updated", { time: formatTime(updated) }) : t("common.loading")}</span>}
           {!groupsReadable && <span className="ofu-muted" title={t("flows.group.unreadableTitle")}>{t("flows.group.unreadable")}</span>}
           {chainsUnknown && (
             <span className="ofu-muted" title={t("flows.chain.unknownTitle")}>{t("flows.chain.unknown")}</span>

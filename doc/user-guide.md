@@ -14,11 +14,11 @@ précédente.
   orange, rouge. Une carte en erreur ou avec une file d'attente se voit de loin :
   bordure, barre à gauche et fond rouges ou orange. Un connecteur arrêté est en
   pointillés.
-- **Clics.** Une carte ou un compteur ouvre Messages sur ce connecteur ; le nom du
-  canal ouvre Messages pour tout le canal ; *Flow* ouvre Channel Flow ; *Edit*
-  ouvre l'éditeur. Messages s'ouvre filtré sur le connecteur : la ligne *Current
-  Search* l'indique, même si le champ *Connector* affiche encore *Any* (WA-01). Il ne
-  peut pas encore s'ouvrir sur un statut : le choisir dans son filtre *Status*.
+- **Clics.** Le titre d'un connecteur ouvre Messages filtré sur ce connecteur ; un
+  compteur de statut (*Sent*, *Filtered*, *Queued*, *Errored*) pré-remplit aussi ce
+  statut dans la barre de filtre de *Messages* (via `oie-web-client-enchanced`). Le
+  nom du canal ou *Received* ouvre Messages sans filtre de statut ; l'icône *Flow*
+  ouvre Channel Flow.
 - **Groupes.** Tous ouverts par défaut (réglable) ; un groupe fermé
   garde ses totaux. Le filtre par nom ouvre les groupes qui contiennent un résultat.
   *Lifetime* affiche les compteurs depuis la création des canaux.

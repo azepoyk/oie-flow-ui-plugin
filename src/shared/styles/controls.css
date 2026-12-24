@@ -67,6 +67,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.ofu-error {
+  color: var(--ofu-error);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
 /* Buttons */
 .ofu-button {
   flex-shrink: 0;
