@@ -13,7 +13,7 @@ It serves three purposes:
 | Component | Version | Source |
 |---|---|---|
 | Open Integration Engine | 4.7.0 | Official build from tag `v4.7.0` |
-| Web Support (Web Admin) | 1.4.0 (plugin API `4.11.0`) | [gibson9583/oie-web-support-plugin](https://github.com/gibson9583/oie-web-support-plugin) |
+| Web Support (Web Admin) | 1.4.1 (plugin API `4.11.0`) | [azepoyk/oie-web-support-enchanced-plugin](https://github.com/azepoyk/oie-web-support-enchanced-plugin) (fork of [gibson9583/oie-web-support-plugin](https://github.com/gibson9583/oie-web-support-plugin), bundling [azepoyk/oie-web-client-enchanced](https://github.com/azepoyk/oie-web-client-enchanced)) |
 | Role Based Access Control | 1.4.0 | [diridium-com/role-based-access-control](https://github.com/diridium-com/role-based-access-control) |
 
 ## Keeping the register
@@ -40,8 +40,8 @@ entry remains, with the version that fixes it.
 
 | ID | Component | Finding | Severity | Status |
 |---|---|---|---|---|
-| [WA-01](#wa-01) | Web Admin | Messages: no status filter in URL, and URL connector hidden in *Advanced* | Inconvenient | Open / Worked around |
-| [WA-02](#wa-02) | Web Admin | Channel editor: no URL for a tab, a destination, a script | Inconvenient | Worked around |
+| [WA-01](#wa-01) | Web Admin | Messages: no status filter in URL, and URL connector hidden in *Advanced* | Inconvenient | Resolved in fork (`f08751c`) / Open upstream (`#167`) |
+| [WA-02](#wa-02) | Web Admin | Channel editor: no URL for a tab, a destination, a script | Inconvenient | Resolved in fork (`b0b468a`, `a630731`) / Open upstream (`#164`) |
 | [WA-03](#wa-03) | Web Admin | Plugin tabs placed after built-in ones, never default | Inconvenient | Worked around  |
 | [WA-04](#wa-04) | Web Admin | Channel tabs not filtered by RBAC task | Minor | Worked around |
 | [WA-05](#wa-05) | Web Admin | No public subscription to route changes | Minor | Worked around |
@@ -54,7 +54,7 @@ entry remains, with the version that fixes it.
 | [WA-12](#wa-12) | Web Admin | `apiMin`: API version distinct from engine version | Minor | Open |
 | [WA-13](#wa-13) | Web Admin | Types of `@oie/web-*` packages: publication uncertain | Minor | To verify |
 | [WA-14](#wa-14) | Web Admin | SVG markers not rendered in some cases | Minor | To verify |
-| [WA-15](#wa-15) | Web Admin | Messages: status filter hides sibling connectors of matching messages | Inconvenient | Open |
+| [WA-15](#wa-15) | Web Admin | Messages: status filter hides sibling connectors of matching messages | Inconvenient | Resolved in fork (`d722398`) / Open upstream (`#168`) |
 | [WS-01](#ws-01) | Web Support | Extension without Java code: served or not | Blocking if not | Resolved |
 | [WS-02](#ws-02) | Web Support | Plugin UIs absent without Web Support | Minor | Open |
 | [RB-01](#rb-01) | RBAC | Unknown task allowed; no plugin-specific permission without Java | Inconvenient | Worked around |
@@ -84,7 +84,7 @@ entry remains, with the version that fixes it.
 
 ### WA-01
 
-**Messages: no status filter in URL, and URL connector hidden in *Advanced*.** · Inconvenient · Open / Worked around
+**Messages: no status filter in URL, and URL connector hidden in *Advanced*.** · Inconvenient · Resolved in fork (`f08751c`) / Open upstream (`#167`)
 
 - **Finding.** The Messages view only reads `?messageId=` and `?metaDataId=` — no status,
   no date range, no text filter. Moreover, `/messages/<channel>?metaDataId=2` applies the
@@ -103,10 +103,13 @@ entry remains, with the version that fixes it.
   `?endDate=`), and reflect `?metaDataId=` and `?status=` in the toolbar's *Connector*
   and *Status* fields instead of hiding them in *Advanced* — see the full proposal in
   [pr-webadmin-messages-url.md](pr-webadmin-messages-url.md).
+- **Status (2026-12-22).** [PR #167](https://github.com/gibson9583/oie-web-client/pull/167)
+  is open upstream. Integrated in `azepoyk/oie-web-client-enchanced` `v1.4.0`
+  (`f08751c`), alongside upstream fix `#217` (`f7c203d`, *Keep Messages connector filters in sync*).
 
 ### WA-02
 
-**Channel editor: no URL for a tab, a destination, a script.** · Inconvenient · Worked around
+**Channel editor: no URL for a tab, a destination, a script.** · Inconvenient · Resolved in fork (`b0b468a`, `a630731`) / Open upstream (`#164`)
 
 - **Finding.** Filters, transformers and responses have their own route
   (`/channels/:id/filter/:metaDataId`…), with no parameter to select a step. The
@@ -128,6 +131,11 @@ entry remains, with the version that fixes it.
 - **Upstream request.** `/channels/:id/edit?tab=destinations&metaDataId=3`,
   `?tab=scripts&script=deploy`, `?tab=source`, and `?step=4` on filter and transformer
   routes.
+- **Status (2026-12-24).** [PR #164](https://github.com/gibson9583/oie-web-client/pull/164)
+  is open upstream. Integrated in `azepoyk/oie-web-client-enchanced` `v1.4.0`
+  (`b0b468a` + intra-editor fix `a630731`). Flow UI now uses native URL query
+  params (`?tab=`, `?script=`, `?metaDataId=`, `?step=`) in both saved and draft
+  modes; `src/host/editor-dom.js` has been removed completely.
 
 ### WA-03
 
@@ -290,7 +298,7 @@ entry remains, with the version that fixes it.
 
 ### WA-15
 
-**Messages: status filter hides sibling connectors of matching messages.** · Inconvenient · Open
+**Messages: status filter hides sibling connectors of matching messages.** · Inconvenient · Resolved in fork (`d722398`) / Open upstream (`#168`)
 
 - **Finding.** Filtering Messages by status (e.g. `status=ERROR`) only returns and displays
   the connector row(s) that match that status (`GET /api/channels/{id}/messages?status=ERROR`
@@ -308,6 +316,8 @@ entry remains, with the version that fixes it.
   `GET /api/channels/{id}/messages/{messageId}`) to inspect `Source` and sibling destinations
   without losing the current filtered search — see the full proposal in
   [pr-webadmin-messages-siblings.md](pr-webadmin-messages-siblings.md).
+- **Status (2026-12-22).** [PR #168](https://github.com/gibson9583/oie-web-client/pull/168)
+  is open upstream. Integrated in `azepoyk/oie-web-client-enchanced` `v1.4.0` (`d722398`).
 
 ## Web Support 1.3.0 (server)
 
@@ -573,3 +583,6 @@ entry remains, with the version that fixes it.
 - **Upstream request.** Skip service notification for installed extensions that
   declare no service, while retaining diagnostics for services that failed to load.
   See the [PR proposal](pr-oie-web-only-plugin-properties.md).
+- **Status (2026-12-22).** [Issue #173](https://github.com/gibson9583/oie-web-client/issues/173)
+  is open upstream. `gibson9583` replied (2026-12-02) to register a Java backend for
+  now, noting that the proper fix belongs in OIE itself.

@@ -3,7 +3,8 @@
 https://github.com/gibson9583/oie-web-client/pull/168
 
 **Target:** OIE Web Admin (`/messages/:channelId`)  
-**Related limit:** [WA-15](platform-limits.md#wa-15)
+**Related limit:** [WA-15](platform-limits.md#wa-15)  
+**Status (2026-12-22):** **Open** upstream. **Integrated** in `azepoyk/oie-web-client-enchanced` `v1.4.0` (`d722398`).
 
 ---
 

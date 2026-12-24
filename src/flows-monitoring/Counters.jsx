@@ -8,7 +8,7 @@ import { STATUSES } from "../shared/model/stats.js";
 /**
  * The counters of one connector. With `onOpen` they are buttons that open the
  * connector's messages; without (no right to see messages) plain figures.
- * @param {{ stats: any, keys: string[], where: string, onOpen?: () => void }} props
+ * @param {{ stats: any, keys: string[], where: string, onOpen?: (status: string) => void }} props
  */
 export function ConnectorCounters({ stats, keys, where, onOpen }) {
   return (
@@ -26,7 +26,7 @@ export function ConnectorCounters({ stats, keys, where, onOpen }) {
         );
         const className = cx("ofu-counter", `ofu-status-${key}`, count === 0 && "ofu-counter--zero");
         return onOpen
-          ? <button key={key} type="button" className={className} title={title} onClick={onOpen}>{content}</button>
+          ? <button key={key} type="button" className={className} title={title} onClick={() => onOpen(key)}>{content}</button>
           : <span key={key} className={className} title={title}>{content}</span>;
       })}
     </div>

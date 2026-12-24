@@ -2,6 +2,8 @@
 
 https://github.com/gibson9583/oie-web-client/issues/173
 
+**Status (2026-12-22):** **Open** upstream. `gibson9583` replied (2026-12-02): register a Java backend for now; the proper fix belongs in OIE itself.
+
 On OIE 4.7.0 with Web Support 1.3.0, my Flow UI extension has a
 `webadmin/` folder and no Java `ServicePlugin`. Saving its server-wide settings
 through `PUT /api/extensions/Flow%20UI/properties` produces:

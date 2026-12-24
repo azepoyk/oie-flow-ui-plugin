@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1.7
-# OIE 4.7.0 with Web Support, Role Based Access Control, Community Store, FHIR Data Type and Flow UI.
+
+
+# OIE 4.7.0 with Web Support (using azepoyk/oie-web-client-enchanced WAR), Role Based Access Control and Flow UI.
 ARG BUSYBOX_IMAGE=busybox:1.37.0-glibc@sha256:42a9ff19af33811ee466b24c66384461d37c32dcc28d1d27d49b8aca816bd5ee
 ARG NODE_IMAGE=node:22.12.0-alpine
 ARG OIE_VERSION=4.7.0
@@ -17,31 +19,17 @@ RUN curl --fail --silent --show-error --location --max-time 300 \
     && echo "${OIE_TGZ_SHA256}  /tmp/oie.tar.gz" | sha256sum -c -
 
 # Official archives, checked against their SHA-256.
-# Web Support 1.4.0 includes Web Admin 1.4.0.
+# Web Support Enhanced 1.4.1 (azepoyk), bundling oie-web-client-enchanced.
 RUN curl --fail --silent --show-error --location --max-time 300 \
-      --header 'Accept: application/octet-stream' \
-      https://api.github.com/repos/gibson9583/oie-web-support-plugin/releases/assets/866631166 \
+      https://github.com/azepoyk/oie-web-support-enchanced-plugin/releases/download/v1.4.1/websupport-1.4.1.zip \
       --output /tmp/websupport.zip \
-    && echo 'd0da9d0dac2d7f9450295c49b5682e13621d5b295f2ab3215d5852d6007fba0d  /tmp/websupport.zip' | sha256sum -c -
+    && echo 'f4ed658c474b0a3682bc83e3739031b9673905c4c1215e7ef116f111350601ea  /tmp/websupport.zip' | sha256sum -c -
 
 # Role Based Access Control 1.4.0 (diridium-com), for OIE 4.7.0.
 RUN curl --fail --silent --show-error --location --max-time 300 \
       https://github.com/diridium-com/role-based-access-control/releases/download/v1.4.0/rbac-1.4.0.zip \
       --output /tmp/rbac.zip \
     && echo 'bb9c7f3a5878c103ed5632d8052abad25df4da8056002bdda907eac8f1ca7bff  /tmp/rbac.zip' | sha256sum -c -
-
-# Community Store 0.8.2 (gibson9583), for OIE 4.7.0.
-RUN curl --fail --silent --show-error --location --max-time 300 \
-      https://github.com/gibson9583/oie-community-store/releases/download/v0.8.2/communitystore-0.8.2.zip \
-      --output /tmp/communitystore.zip \
-    && echo '3fd4ce3a8ac954e57a941fd30b49e57e6eb91f83f4bdd37a5de5848c8477ad9e  /tmp/communitystore.zip' | sha256sum -c -
-
-# FHIR Data Type 1.8.0.
-RUN curl --fail --silent --show-error --location --max-time 300 \
-      --header 'Accept: application/octet-stream' \
-      https://api.github.com/repos/matthydehoog/fhir-datatype-Eclipse-OIE/releases/assets/855362106 \
-      --output /tmp/datatype-fhir.zip \
-    && echo '4d2758afb262bb88e9053f94137972bfffb70009fe9ac84c918c4604f368d1af  /tmp/datatype-fhir.zip' | sha256sum -c -
 
 FROM ${BUSYBOX_IMAGE} AS oie-dist
 COPY --from=downloads /tmp/oie.tar.gz /tmp/oie.tar.gz
@@ -90,4 +78,4 @@ EXPOSE 8443
 USER engine
 ENTRYPOINT ["./configure-from-env"]
 CMD ["./oieserver"]
-LABEL org.opencontainers.image.title="OIE 4.7.0, Web Support, RBAC, Community Store, FHIR Data Type and Flow UI (demo)"
+LABEL org.opencontainers.image.title="OIE 4.7.0, Web Support, RBAC and Flow UI (demo)"

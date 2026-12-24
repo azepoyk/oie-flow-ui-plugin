@@ -5,15 +5,16 @@ web administrator that shows how messages move through channels.
 
 > **Status: In development (pre-1.0).**
 >
-> **Pre-1.0 note:** Because Web Admin's plugin API still lacks a few interaction
-> hooks, Flow UI currently relies on minor DOM workarounds (documented in
-> [platform limits](doc/platform-limits.md)). Pull requests to the upstream
-> projects are underway or planned so everything uses clean, supported APIs
-> before v1.0.
+> **Pre-1.0 note:** Flow UI depends on
+> [Web Support Enhanced](https://github.com/azepoyk/oie-web-support-enchanced-plugin)
+> (which bundles [oie-web-client-enchanced](https://github.com/azepoyk/oie-web-client-enchanced))
+> for native URL deep-linking (`?tab=`, `?script=`, `?metaDataId=`, `?step=`) and
+> intra-editor navigation with no DOM workarounds. Remaining platform gaps are
+> documented in [platform limits](doc/platform-limits.md).
 
 ## Install
 
-Prebuilt plugin archives (`flow-ui-<version>.zip`) are available on [GitHub Releases](https://github.com/azepoyk/oie-flow-ui-plugin/releases) and can be installed directly on an existing **OIE 4.7** server (with Web Support / Web Admin 1.4): download the zip, extract it into your OIE `extensions/` directory (or deploy it via OIE Administrator / `custom-extensions`), and restart OIE.
+Prebuilt plugin archives (`flow-ui-<version>.zip`) are available on [GitHub Releases](https://github.com/azepoyk/oie-flow-ui-plugin/releases) and can be installed directly on an existing **OIE 4.7** server with [Web Support Enhanced](https://github.com/azepoyk/oie-web-support-enchanced-plugin) **1.4.1+** (bundling [oie-web-client-enchanced](https://github.com/azepoyk/oie-web-client-enchanced)): download the zip, extract it into your OIE `extensions/` directory (or deploy it via OIE Administrator / `custom-extensions`), and restart OIE.
 
 ## Try the demo
 
@@ -88,8 +89,8 @@ two screens and rebuilds them properly as a standalone plugin.
 ## Install
 
 Requirements: Open Integration Engine 4.7.0,
-[Web Support](https://github.com/gibson9583/oie-web-support-plugin) 1.4.0
-(Web Admin 1.4.0); optional
+[Web Support Enhanced](https://github.com/azepoyk/oie-web-support-enchanced-plugin) 1.4.1+
+(bundling [oie-web-client-enchanced](https://github.com/azepoyk/oie-web-client-enchanced)); optional
 [Role Based Access Control](https://github.com/diridium-com/role-based-access-control) 1.4.0.
 
 Build the extension (Node 22 or later), install `dist/flow-ui-<version>.zip` in

@@ -119,7 +119,7 @@ export function FlowsMonitoringView() {
     canOpenMessages: can("viewMessages"),
     canViewFlow: can("viewChannels"),
     canEdit: can("editChannel"),
-    openMessages: (channelId, metaDataId) => navigate(messagesPath(channelId, metaDataId)),
+    openMessages: (channelId, metaDataId, status) => navigate(messagesPath(channelId, metaDataId, status)),
     openFlow: channelId => navigate(channelFlowPath(channelId)),
     openEditor: channelId => navigate(channelEditorPath(channelId)),
     showLinks: view.links,
@@ -178,7 +178,11 @@ export function FlowsMonitoringView() {
         <input type="checkbox" checked={view.links} onChange={event => update({ links: event.target.checked })} />
         {t("flows.links")}
       </label>
-      <span className="ofu-toolbar__sep" aria-hidden="true" />
+    </>
+  );
+
+  const foldControls = (
+    <>
       <Button icon="expand" label={t("flows.expandAll")} onClick={() => setAll(true)} />
       <Button icon="collapse" label={t("flows.collapseAll")} onClick={() => setAll(false)} />
     </>
@@ -187,7 +191,8 @@ export function FlowsMonitoringView() {
   return (
     <div className="ofu ofu-screen ofu-flows">
       <FlowsToolbar view={view} update={update} totals={totals} tags={tags}
-        filterControls={filterControls} modeControls={rowControls} groupsReadable={groupsReadable}
+        filterControls={filterControls} modeControls={rowControls} endControls={foldControls}
+        groupsReadable={groupsReadable}
         chainsUnknown={grouped.some(group => group.lanes.some(lane => !lane.chainsKnown))}
         error={error} updated={updated} onRefresh={refresh} />
       <div ref={body} className="ofu-flows__body" onScroll={saveScroll}>
