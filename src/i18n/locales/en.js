@@ -157,7 +157,6 @@ export default {
     },
     expandAll: "Open all groups",
     collapseAll: "Close all groups",
-    refresh: "Refresh",
     refreshTitle: "Reload groups, chains and counters",
     updated: "Updated {time}",
     refreshFailed: "Refresh failed: {error}",

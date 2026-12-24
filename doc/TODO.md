@@ -35,6 +35,12 @@ dans le [plan](plan.md) ; les limites de la plateforme dans
 - [x] Filtre de statut dans Messages depuis un compteur (`?status=`) et champ *Connector*
   à jour (WA-01) ; ouverture d'un onglet, d'une destination, d'un script ou d'une étape
   précis de l'éditeur sans hook DOM (WA-02) via `oie-web-support-enchanced-plugin` 1.4.1+.
+- [ ] **Intégrer *Flows Monitoring* dans le Dashboard** aux côtés des modes *List view*
+  et *Card view* (requiert un point d'extension de mode d'affichage sur le Dashboard
+  côté Web Admin — voir [WA-10](platform-limits.md#wa-10)).
+- [ ] **Intégrer *Channel Flow* (*Flux du canal*) comme vue dans *Channels*** (et
+  revoir le libellé *« Flux du canal »*, jugé peu parlant) — requiert un point
+  d'extension de vues sur la liste *Channels* côté Web Admin.
 
 ## Qualité
 

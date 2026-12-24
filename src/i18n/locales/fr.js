@@ -154,7 +154,6 @@ export default {
     },
     expandAll: "Tout déplier",
     collapseAll: "Tout replier",
-    refresh: "Actualiser",
     refreshTitle: "Recharger les groupes, chaînes et compteurs",
     updated: "Mis à jour à {time}",
     refreshFailed: "Échec de l’actualisation : {error}",

@@ -17,30 +17,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 12px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--ofu-line);
   background: var(--ofu-surface);
-}
-
-.ofu-toolbar--stacked {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding: 8px 16px;
-}
-
-.ofu-toolbar__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  min-width: 0;
-}
-
-.ofu-toolbar__row--sub {
-  padding-top: 8px;
-  border-top: 1px solid color-mix(in srgb, var(--ofu-line) 55%, transparent);
 }
 
 .ofu-toolbar__sep {

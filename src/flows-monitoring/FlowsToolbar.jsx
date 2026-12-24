@@ -32,39 +32,36 @@ export function FlowsToolbar({
   onRefresh
 }) {
   return (
-    <div className="ofu-toolbar ofu-toolbar--stacked">
-      <div className="ofu-toolbar__row">
-        <h1 className="ofu-toolbar__title">{t("flows.title")}</h1>
-        <SegmentedControl label={t("flows.mode.label")} value={view.mode} options={MODE_OPTIONS()}
-          onChange={mode => update({ mode })} />
-        <Totals stats={totals} label={t("flows.totalsLabel")} />
-        <label className="ofu-check" title={t("flows.lifetimeTitle")}>
-          <input type="checkbox" checked={view.lifetime} onChange={event => update({ lifetime: event.target.checked })} />
-          {t("flows.lifetime")}
-        </label>
-        <span className="ofu-toolbar__end">
-          {error
-            ? <span className="ofu-error" role="alert">{t("flows.refreshFailed", { error })}</span>
-            : <span className="ofu-muted" role="status">{updated ? t("flows.updated", { time: formatTime(updated) }) : t("common.loading")}</span>}
-          {!groupsReadable && <span className="ofu-muted" title={t("flows.group.unreadableTitle")}>{t("flows.group.unreadable")}</span>}
-          {chainsUnknown && (
-            <span className="ofu-muted" title={t("flows.chain.unknownTitle")}>{t("flows.chain.unknown")}</span>
-          )}
-          <Button icon="refresh" label={t("flows.refreshTitle")} onClick={onRefresh}>{t("flows.refresh")}</Button>
-          <FlowsHelp mode={view.mode} />
-          <SettingsButton screen={view.mode === "links" ? "flowsLinks" : "flows"} />
-        </span>
-      </div>
-      <div className="ofu-toolbar__row ofu-toolbar__row--sub">
-        <input type="search" className="ofu-search"
-          placeholder={t(tags.size ? "flows.filterWithTags" : "flows.filter")}
-          aria-label={t(tags.size ? "flows.filterWithTags" : "flows.filter")}
-          value={view.filter} onChange={event => update({ filter: event.target.value })} />
-        {filterControls}
-        {modeControls && <span className="ofu-toolbar__sep" aria-hidden="true" />}
-        {modeControls}
-        {endControls && <span className="ofu-toolbar__end">{endControls}</span>}
-      </div>
+    <div className="ofu-toolbar">
+      <h1 className="ofu-toolbar__title">{t("flows.title")}</h1>
+      <SegmentedControl label={t("flows.mode.label")} value={view.mode} options={MODE_OPTIONS()}
+        onChange={mode => update({ mode })} />
+      <Totals stats={totals} label={t("flows.totalsLabel")} />
+      <label className="ofu-check" title={t("flows.lifetimeTitle")}>
+        <input type="checkbox" checked={view.lifetime} onChange={event => update({ lifetime: event.target.checked })} />
+        {t("flows.lifetime")}
+      </label>
+      <span className="ofu-toolbar__sep" aria-hidden="true" />
+      <input type="search" className="ofu-search"
+        placeholder={t(tags.size ? "flows.filterWithTags" : "flows.filter")}
+        aria-label={t(tags.size ? "flows.filterWithTags" : "flows.filter")}
+        value={view.filter} onChange={event => update({ filter: event.target.value })} />
+      {filterControls}
+      {modeControls}
+      <span className="ofu-toolbar__end">
+        {error
+          ? <span className="ofu-error" role="alert">{t("flows.refreshFailed", { error })}</span>
+          : <span className="ofu-muted" role="status">{updated ? t("flows.updated", { time: formatTime(updated) }) : t("common.loading")}</span>}
+        {!groupsReadable && <span className="ofu-muted" title={t("flows.group.unreadableTitle")}>{t("flows.group.unreadable")}</span>}
+        {chainsUnknown && (
+          <span className="ofu-muted" title={t("flows.chain.unknownTitle")}>{t("flows.chain.unknown")}</span>
+        )}
+        <Button icon="refresh" label={t("flows.refreshTitle")} onClick={onRefresh} />
+        <FlowsHelp mode={view.mode} />
+        <SettingsButton screen={view.mode === "links" ? "flowsLinks" : "flows"} />
+        {endControls && <span className="ofu-toolbar__sep" aria-hidden="true" />}
+        {endControls}
+      </span>
     </div>
   );
 }
