@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: flow-ui
           path: dist
@@ -60,5 +60,6 @@ jobs:
           cd dist
           sha256sum flow-ui-*.zip > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" flow-ui-*.zip SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" --generate-notes \
             $([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease)
